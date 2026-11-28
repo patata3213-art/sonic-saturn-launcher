@@ -14,6 +14,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $start = Get-Date
           try {
+            Update-MpSignature -UpdateSource MMPC
             $status = Get-MpComputerStatus
             $status | Select-Object AntivirusEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated, AMEngineVersion | Format-List
             if (!$status.AntivirusEnabled) { throw 'Microsoft Defender Antivirus inattivo' }
