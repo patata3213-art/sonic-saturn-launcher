@@ -1,6 +1,6 @@
 extends Control
 
-const VERSION := "1.0.0"
+const VERSION := "1.0.1"
 var home := OS.get_executable_path().get_base_dir()
 var live := ""
 var stage := ""
