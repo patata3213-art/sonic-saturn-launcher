@@ -1,6 +1,6 @@
 extends Control
 
-const VERSION := "1.0.1"
+const VERSION := "1.0.2"
 var home := OS.get_executable_path().get_base_dir()
 var live := ""
 var stage := ""
@@ -21,6 +21,7 @@ var website := ""
 var total := 0
 var completed := 0
 var busy := false
+var request_error := ""
 
 func _ready():
 	if OS.has_feature("editor"):
@@ -159,10 +160,59 @@ func working(message:String):
 func request(file:String,method:int=HTTPClient.METHOD_GET,destination:String="")->Array:
 	http.download_file=destination
 	var url:=channel+"/"+file+"?t="+str(int(Time.get_unix_time_from_system()))
-	if http.request(url,[],method)!=OK:return []
+	var start_error:=http.request(url,[],method)
+	if start_error!=OK:
+		request_error=error_string(start_error)
+		return []
 	var reply:Array=await http.request_completed
-	if reply[0]!=HTTPRequest.RESULT_SUCCESS or reply[1]!=200:return []
+	if reply[0]!=HTTPRequest.RESULT_SUCCESS or reply[1]!=200:
+		request_error="HTTP %d, rete %d" % [reply[1],reply[0]]
+		if reply[0]==HTTPRequest.RESULT_TIMEOUT:request_error="tempo di attesa scaduto"
+		if reply[0]==HTTPRequest.RESULT_DOWNLOAD_FILE_CANT_OPEN or reply[0]==HTTPRequest.RESULT_DOWNLOAD_FILE_WRITE_ERROR:
+			request_error="scrittura su disco fallita"
+		return []
 	return reply
+
+func fetch_part(file:String,dest:String,digest:String="")->bool:
+	for attempt in 3:
+		if attempt>0:
+			status.text="Nuovo tentativo %d/3…" % (attempt+1)
+			await get_tree().create_timer(attempt).timeout
+		if (await request(file,HTTPClient.METHOD_GET,dest)).is_empty():continue
+		if digest.is_empty() or FileAccess.get_sha256(dest)==digest:return true
+		request_error="blocco incompleto"
+	return false
+
+func download_game_file(file:String,dest:String)->bool:
+	var parts:Array=remote.get("chunks",{}).get(file,[])
+	if parts.is_empty():return await fetch_part(file,dest)
+	var cache:=home.path_join(".saturn-download")
+	if DirAccess.make_dir_recursive_absolute(cache)!=OK:
+		request_error="cartella download non scrivibile"
+		return false
+	var assembled:=FileAccess.open(dest,FileAccess.WRITE)
+	if assembled==null:
+		request_error="file temporaneo non scrivibile"
+		return false
+	var index:=0
+	for part in parts:
+		index+=1
+		var digest:=str(part.hash)
+		if digest.length()!=64 or not digest.is_valid_hex_number(false):
+			request_error="manifest dei blocchi non valido"
+			return false
+		var path:=cache.path_join(digest)
+		status.text="Download di %s · blocco %d/%d" % [file,index,parts.size()]
+		if not FileAccess.file_exists(path) or FileAccess.get_sha256(path)!=digest:
+			if not await fetch_part("parts/"+digest,path,digest):return false
+		var bytes:=FileAccess.get_file_as_bytes(path)
+		if bytes.size()!=int(part.bytes):
+			request_error="dimensione del blocco errata"
+			return false
+		assembled.store_buffer(bytes)
+		completed+=bytes.size()
+	assembled.close()
+	return true
 
 func check():
 	working("Controllo aggiornamenti…")
@@ -222,6 +272,10 @@ func primary():
 	completed=0
 	for f in files:
 		if need(f):
+			var parts:Array=remote.get("chunks",{}).get(f[1],[])
+			if not parts.is_empty():
+				for part in parts:total+=int(part.bytes)
+				continue
 			var head:=await request(f[1],HTTPClient.METHOD_HEAD)
 			if head.is_empty():continue
 			for h in head[2]:
@@ -235,8 +289,8 @@ func primary():
 				return
 			continue
 		status.text="Download di "+f[0]+"…"
-		if (await request(f[1],HTTPClient.METHOD_GET,tmp)).is_empty():
-			draw_state("Download interrotto. Puoi riprovare.")
+		if not await download_game_file(f[1],tmp):
+			draw_state("%s · %s. Premi per riprovare." % [f[0],request_error])
 			return
 		var encrypted:=FileAccess.open_encrypted_with_pass(tmp,FileAccess.READ,key)
 		if encrypted==null:
@@ -258,7 +312,7 @@ func primary():
 			return
 		verify.close()
 		var downloaded:=FileAccess.open(tmp,FileAccess.READ)
-		completed+=downloaded.get_length()
+		if not remote.get("chunks",{}).has(f[1]):completed+=downloaded.get_length()
 		downloaded.close()
 	DirAccess.remove_absolute(tmp)
 	var saved:=ConfigFile.new()
@@ -283,6 +337,7 @@ func primary():
 		DirAccess.rename_absolute(backup,live)
 		draw_state("Installazione non riuscita.")
 		return
+	erase(home.path_join(".saturn-download"))
 	local=remote.duplicate(true)
 	erase(backup)
 	draw_state("Installata la versione "+str(local.version)+".")
