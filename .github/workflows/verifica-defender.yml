@@ -1,0 +1,31 @@
+name: Verifica Defender launcher 1.0.2
+on:
+  push:
+    branches: [verifica-defender-102]
+permissions: {}
+jobs:
+  verifica:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Scansiona archivio pubblico senza avviare il launcher
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $start = Get-Date
+          try {
+            $status = Get-MpComputerStatus
+            $status | Select-Object AntivirusEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated, AMEngineVersion | Format-List
+            if (!$status.AntivirusEnabled) { throw 'Microsoft Defender Antivirus inattivo' }
+            $zip = Join-Path $env:RUNNER_TEMP 'Sonic-Saturn-Launcher.zip'
+            Invoke-WebRequest 'https://raw.githubusercontent.com/patata3213-art/sonic-saturn-launcher/6cfb43aec3a56b4e96171ab6465ef80a13bf7555/Sonic-Saturn-Launcher.zip' -OutFile $zip
+            if ((Get-FileHash $zip).Hash -ne 'a65e33990f0fec19d0c6c1c72662e6028fcc835917995fda5520140420da4a23') {throw 'Hash ZIP inatteso'}
+            Start-MpScan -ScanType CustomScan -ScanPath $zip
+            $folder = Join-Path $env:RUNNER_TEMP 'saturn-verifica'
+            Expand-Archive $zip $folder
+            $exe = Join-Path $folder Launcher.exe
+            if ((Get-FileHash $exe).Hash -ne '1b0f070b6c157a77d4d4d5ff99951350dab04043b00961f1cbd38bc83f2c52ff') {throw 'Hash EXE inatteso'}
+            Start-MpScan -ScanType CustomScan -ScanPath $exe
+          } finally {
+            Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational'; Id=1116,1117; StartTime=$start} -ErrorAction SilentlyContinue | Select-Object Id,Message | Format-List
+          }
