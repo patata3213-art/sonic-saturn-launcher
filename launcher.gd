@@ -1,14 +1,13 @@
 extends Control
 
-const VERSION := "1.0.2"
-var home := OS.get_executable_path().get_base_dir()
+const VERSION := "1.2.0"
+var home := ProjectSettings.globalize_path("user://")
 var live := ""
 var stage := ""
 var backup := ""
 var http := HTTPRequest.new()
 var lock := TCPServer.new()
 var status := Label.new()
-var password := LineEdit.new()
 var bar := ProgressBar.new()
 var action := Button.new()
 var offline := Button.new()
@@ -24,8 +23,6 @@ var busy := false
 var request_error := ""
 
 func _ready():
-	if OS.has_feature("editor"):
-		home=ProjectSettings.globalize_path("user://")
 	live=home.path_join("Gioco")
 	stage=home.path_join(".Gioco-update")
 	backup=home.path_join(".Gioco-previous")
@@ -70,9 +67,6 @@ func _ready():
 	status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	status.custom_minimum_size.y=54
 	box.add_child(status)
-	password.placeholder_text="Password del gioco"
-	password.secret=true
-	box.add_child(password)
 	box.add_child(bar)
 	box.add_child(action)
 	action.custom_minimum_size.y=45
@@ -98,7 +92,7 @@ func _ready():
 	http.use_threads=true
 	http.timeout=90
 	config.load(home.path_join("canale.cfg"))
-	channel=str(config.get_value("github","raw","https://raw.githubusercontent.com/patata3213-art/sonic-saturn-launcher/distribution")).trim_suffix("/")
+	channel=str(config.get_value("github","raw","https://patata3213-art.github.io/sonic-saturn-launcher/sandbox")).trim_suffix("/")
 	website=config.get_value("github","site","https://patata3213-art.github.io/sonic-saturn-launcher/")
 	if lock.listen(32000+posmod(home.to_lower().hash(),20000),"127.0.0.1")!=OK:
 		status.text="È già aperto un launcher per questa cartella."
@@ -109,9 +103,8 @@ func _ready():
 	if not DirAccess.dir_exists_absolute(live) and DirAccess.dir_exists_absolute(backup):
 		DirAccess.rename_absolute(backup,live)
 	local=read_manifest(live)
-	var saved := ConfigFile.new()
-	if FileAccess.file_exists(live+"/password.cfg") and saved.load(live+"/password.cfg")==OK:
-		password.text=saved.get_value("accesso","password","")
+	if FileAccess.file_exists(live+"/password.cfg"):
+		DirAccess.remove_absolute(live+"/password.cfg")
 	check()
 
 func read_manifest(dir:String)->Dictionary:
@@ -135,7 +128,7 @@ func compare(a:String,b:String)->int:
 	return 0
 
 func safe_file(value)->bool:
-	if not value is String or not value.ends_with(".k4"):return false
+	if not value is String or value.is_empty():return false
 	for part in value.split("/"):
 		if not part.is_valid_filename() or part=="." or part=="..":return false
 	return true
@@ -187,7 +180,6 @@ func draw_state(message:String):
 	offline.visible=playable() and update
 	offline.disabled=false
 	refresh.disabled=false
-	password.visible=update
 	bar.visible=false
 
 func working(message:String):
@@ -289,24 +281,12 @@ func primary():
 	if not changed():
 		play()
 		return
-	working("Verifica accesso…")
-	if password.text.is_empty():
-		draw_state("Inserisci la password per installare gli aggiornamenti.")
-		return
+	working("Preparazione download…")
 	erase(stage)
 	if DirAccess.make_dir_recursive_absolute(stage+"/patches")!=OK:
-		draw_state("Impossibile scrivere accanto al launcher.")
+		draw_state("Impossibile scrivere nella cartella dati.")
 		return
 	var tmp:=stage+"/download.tmp"
-	if (await request("controllo.k4",HTTPClient.METHOD_GET,tmp)).is_empty():
-		draw_state("Download del file di controllo non riuscito. Riprova.")
-		return
-	var key:=password.text.to_lower()
-	var control:=FileAccess.open_encrypted_with_pass(tmp,FileAccess.READ,key)
-	if control==null or not control.get_as_text().begins_with("SONIC-SATURN"):
-		draw_state("Password o file di controllo non valido.")
-		return
-	control.close()
 	var files:=entries(remote)
 	total=0
 	completed=0
@@ -332,13 +312,8 @@ func primary():
 		if not await download_game_file(f[1],tmp):
 			draw_state("%s · %s. Premi per riprovare." % [f[0],request_error])
 			return
-		var encrypted:=FileAccess.open_encrypted_with_pass(tmp,FileAccess.READ,key)
-		if encrypted==null:
-			draw_state("File scaricato illeggibile. Riprova.")
-			return
-		var data:=encrypted.get_buffer(encrypted.get_length())
-		encrypted.close()
-		if f[1].ends_with(".gz.k4"):
+		var data:=FileAccess.get_file_as_bytes(tmp)
+		if f[1].ends_with(".gz"):
 			data=data.decompress_dynamic(512*1024*1024,FileAccess.COMPRESSION_GZIP)
 		var out:=FileAccess.open(dest,FileAccess.WRITE)
 		if out==null or data.is_empty():
@@ -355,11 +330,6 @@ func primary():
 		if not remote.get("chunks",{}).has(f[1]):completed+=downloaded.get_length()
 		downloaded.close()
 	DirAccess.remove_absolute(tmp)
-	var saved:=ConfigFile.new()
-	saved.set_value("accesso","password",key)
-	if saved.save(stage+"/password.cfg")!=OK:
-		draw_state("Salvataggio password fallito.")
-		return
 	var manifest:=FileAccess.open(stage+"/version.json",FileAccess.WRITE)
 	if manifest==null:
 		draw_state("Impossibile salvare la versione.")
