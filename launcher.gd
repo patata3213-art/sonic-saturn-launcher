@@ -133,7 +133,10 @@ func need(f:Array)->bool:
 
 func changed()->bool:
 	if remote.is_empty():return false
-	if local!=remote:return true
+	if local.is_empty():return true
+	# A launcher announcement or release note alone does not update the game.
+	for field in ["version","base","runtime","patches"]:
+		if local[field]!=remote[field]:return true
 	for f in entries(remote):
 		if need(f):return true
 	return false
