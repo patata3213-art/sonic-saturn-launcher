@@ -1,0 +1,24 @@
+name: Verifica launcher portatile Windows
+on: [push]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Update-MpSignature -UpdateSource MMPC
+          if (!(Get-MpComputerStatus).AntivirusEnabled) { throw 'Defender inattivo' }
+          $file = (Resolve-Path Sonic-Saturn-Launcher.exe).Path
+          & "$env:ProgramFiles/Windows Defender/MpCmdRun.exe" -Scan -ScanType 3 -File $file -DisableRemediation
+          if ($LASTEXITCODE -ne 0) { throw 'Scansione fallita' }
+          $log = Join-Path $env:RUNNER_TEMP launcher.log
+          $p = Start-Process $file -ArgumentList "--headless --quit-after 30 --log-file $log" -PassThru
+          if (!$p.WaitForExit(60000) -or $p.ExitCode -ne 0) { throw 'Avvio fallito' }
+          $report = Get-Content $log -Raw
+          if (!$report.Contains('Godot Engine') -or $report.Contains('SCRIPT ERROR')) { throw 'Errore di avvio' }
+          Get-FileHash $file
