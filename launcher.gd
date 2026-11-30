@@ -29,33 +29,70 @@ func _ready():
 	live=home.path_join("Gioco")
 	stage=home.path_join(".Gioco-update")
 	backup=home.path_join(".Gioco-previous")
-	var box := VBoxContainer.new()
-	add_child(box)
-	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	box.offset_left=32
-	box.offset_right=-32
-	box.offset_top=24
-	box.offset_bottom=-20
+	get_window().min_size=Vector2i(640,360)
+	var scene:=preload("res://radiant/backdrop.gd").new()
+	add_child(scene)
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene.anchor_left=.40
+	var panel:=ColorRect.new()
+	panel.color=Color("#10132b")
+	add_child(panel)
+	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.anchor_right=.405
+	var stripe:=ColorRect.new()
+	stripe.color=Color("#7ae0da")
+	panel.add_child(stripe)
+	stripe.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	stripe.offset_left=-3
+	stripe.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var content:=CenterContainer.new()
+	panel.add_child(content)
+	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	content.offset_left=22
+	content.offset_right=-22
+	content.use_top_left=false
+	var box:=VBoxContainer.new()
+	content.add_child(box)
+	box.custom_minimum_size.x=320
 	box.add_theme_constant_override("separation",10)
-	var title := Label.new()
-	title.text="SONIC  /  SATURN"
-	title.add_theme_font_size_override("font_size",36)
-	box.add_child(title)
+	var font:=SystemFont.new()
+	font.font_names=PackedStringArray(["Arial Black","DejaVu Sans"])
+	font.font_weight=900
+	font.font_italic=true
+	for word in ["SONIC","SATURN"]:
+		var title:=Label.new()
+		title.text=word
+		title.add_theme_font_override("font",font)
+		title.add_theme_font_size_override("font_size",60 if word=="SONIC" else 34)
+		title.add_theme_color_override("font_color",Color.WHITE if word=="SONIC" else Color("#ffda65"))
+		box.add_child(title)
 	status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	status.custom_minimum_size.y=48
+	status.custom_minimum_size.y=54
 	box.add_child(status)
 	password.placeholder_text="Password del gioco"
 	password.secret=true
 	box.add_child(password)
 	box.add_child(bar)
 	box.add_child(action)
+	action.custom_minimum_size.y=45
+	for state in ["normal","hover","pressed","disabled"]:
+		var style:=StyleBoxFlat.new()
+		style.bg_color={"normal":Color("#ffd464"),"hover":Color("#ffe49a"),"pressed":Color("#ffbf47"),"disabled":Color("#9693a4")}[state]
+		action.add_theme_stylebox_override(state,style)
+		action.add_theme_color_override("font_color" if state=="normal" else "font_"+state+"_color",Color("#11142c"))
+	action.add_theme_font_override("font",font)
 	action.pressed.connect(primary)
-	var row := HBoxContainer.new()
+	box.add_child(offline)
+	offline.text="Gioca offline"
+	offline.pressed.connect(play)
+	var row:=HBoxContainer.new()
 	box.add_child(row)
-	for item in [[offline,"Gioca offline",play],[refresh,"Ricontrolla",check],[Button.new(),"Apri cartella",func(): OS.shell_open(live if DirAccess.dir_exists_absolute(live) else home)],[Button.new(),"Sito",func(): OS.shell_open(website)]]:
+	for item in [[refresh,"Ricontrolla",check],[Button.new(),"Apri cartella",func(): OS.shell_open(live if DirAccess.dir_exists_absolute(live) else home)],[Button.new(),"Sito",func(): OS.shell_open(website)]]:
 		var btn:Button=item[0]
 		row.add_child(btn)
 		btn.text=item[1]
+		btn.flat=true
 		btn.pressed.connect(item[2])
 	add_child(http)
 	http.use_threads=true

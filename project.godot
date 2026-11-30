@@ -5,8 +5,8 @@ config/icon="res://sonic-icon.png"
 config/windows_native_icon="res://sonic-icon.ico"
 run/main_scene="res://Launcher.tscn"
 [display]
-window/size/viewport_width=600
-window/size/viewport_height=360
+window/size/viewport_width=960
+window/size/viewport_height=540
 window/stretch/mode="canvas_items"
 [rendering]
 renderer/rendering_method="gl_compatibility"
