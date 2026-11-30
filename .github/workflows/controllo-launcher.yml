@@ -1,0 +1,46 @@
+name: Controllo degli ZIP pubblicati con Microsoft Defender
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { version: '1.0.0', revision: '51fecaa28ccae38611f6a0e2491491f91157947f' }
+          - { version: '1.0.1', revision: 'adb388fc6ab8dcbac2edd78517bcf0ca8ca0a5a7' }
+          - { version: '1.0.2', revision: '6cfb43aec3a56b4e96171ab6465ef80a13bf7555' }
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Verifica ZIP ed EXE senza eseguirli
+        shell: pwsh
+        env:
+          REVISION: ${{ matrix.revision }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $start = Get-Date
+          Update-MpSignature -UpdateSource MMPC
+          $state = Get-MpComputerStatus
+          if (!$state.AntivirusEnabled) { throw 'Defender inattivo' }
+          $state | Select AntivirusSignatureVersion, AntivirusSignatureLastUpdated, AMEngineVersion | Format-List
+          $cmd = Join-Path $env:ProgramFiles 'Windows Defender/MpCmdRun.exe'
+          $folder = Join-Path $env:RUNNER_TEMP 'saturn'
+          New-Item -Type Directory $folder | Out-Null
+          $zip = Join-Path $folder 'Sonic-Saturn-Launcher.zip'
+          function Scan-File($file) {
+            Get-FileHash $file | Format-List
+            & $cmd -Scan -ScanType 3 -File $file -DisableRemediation
+            if ($LASTEXITCODE -ne 0) { throw "Defender, codice di uscita $LASTEXITCODE" }
+          }
+          try {
+            Invoke-WebRequest "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:REVISION/Sonic-Saturn-Launcher.zip" -OutFile $zip
+            Scan-File $zip
+            Expand-Archive $zip "$folder/extracted"
+            Scan-File "$folder/extracted/Launcher.exe"
+          } finally {
+            $events = @(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational'; Id=1116,1117; StartTime=$start} -ErrorAction SilentlyContinue)
+            $events | Select Id,Message | Format-List
+            if ($events.Count) { throw 'Defender ha registrato un rilevamento' }
+          }
