@@ -1,14 +1,14 @@
 {
-  "version": "0.1.9",
-  "base": "0.1.9",
+  "version": "0.1.10",
+  "base": "0.1.10",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.9.pck",
+  "pck": "sandbox-0.1.10.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Shift da fermo carica lo Spin Dash, al rilascio Sonic parte. In corsa Shift accartoccia Sonic. La palla guadagna slancio in discesa. Sterzo più progressivo ad alta velocità.",
+  "notes": "Movimento ispirato a Sonic Adventure. Partenza più pronta, ingresso progressivo in curva e correzioni in salto più precise. In palla conservi lo slancio delle discese.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,9 +72,9 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.9.pck": [
+    "sandbox-0.1.10.pck": [
       {
-        "hash": "f2f5560b287a6088485fc425ee92bead0cb54487d4048559b5518e6c42f706e1",
+        "hash": "05bf5719181cf78c39e833f0e0b11a906aae47afff906ca1df200ed55eca7cc9",
         "bytes": 2097152
       },
       {
@@ -82,8 +82,8 @@
         "bytes": 2097152
       },
       {
-        "hash": "f750574a0cc6ea24263838878ea7c8b728917ee047cf1212661358e7614afa9a",
-        "bytes": 903616
+        "hash": "eb208a4574d0dae8c9442e94760185d686d3972286bd66a0eb3a59f4dd8a4968",
+        "bytes": 905328
       }
     ]
   }
