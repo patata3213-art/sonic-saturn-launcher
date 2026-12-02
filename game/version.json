@@ -1,1 +1,90 @@
-{"version": "0.1.3", "base": "0.1.3", "runtime": 2, "exe": "Gioco.exe.gz.k4", "pck": "sandbox-0.1.3.pck.k4", "patches": [], "launcher": {"version": "1.2.0"}, "notes": "Animazione di corsa corretta sul modello di Sonic Jam.", "chunks": {"Gioco.exe.gz.k4": [{"hash": "342ecf9c48350ef41319500cafc90ade231941a69ee420997f34adc4f6213816", "bytes": 2097152}, {"hash": "440570c02c0474e8f4170888d21c4d5c2a8a131f6208b328315651933c09d4eb", "bytes": 2097152}, {"hash": "87f60dfbdd509cbcf187c4a7dccf65fbe8c8e4659c851005d55e798e3d393430", "bytes": 2097152}, {"hash": "c77b8de33a5b0d26fff6d62df03f2a565fd9d02dbfb525dd7c80402de6bada93", "bytes": 2097152}, {"hash": "df352603089a13b263046fc893038d62c28072a0d1b0d0cf7524da15ff69b409", "bytes": 2097152}, {"hash": "cdbb372682b5f9cb7864289ddd238123a2c9a173b63ea5f043b64db4e9dfb9cb", "bytes": 2097152}, {"hash": "351f9c0d61c3f5f1f3f180cbd585f6c8e34042a783520c92a8d7abc23043e6e6", "bytes": 2097152}, {"hash": "e51654bf0a3007ca23eea1114fe3e94352e089115f6940e95c7033b36e33218d", "bytes": 2097152}, {"hash": "89bfcc8ac7f883d9a537a41418483b9fa59b6a7abca6917027685d4def3acc85", "bytes": 2097152}, {"hash": "7a1733023a5b65ac8d8b88bce32bb7ea1798d0c0bacfe50b41b289063860feb9", "bytes": 2097152}, {"hash": "eccd5972fdb0d75d2e0479ac4ae71ce01efba48e2c6cee4fa33ac651b234ce30", "bytes": 2097152}, {"hash": "8f93b184af041ccc4ce32b26a4a4ff24800227d739688eea24afd46b775e2d7e", "bytes": 2097152}, {"hash": "e87a204df864a9d11a32d76ac913d0a189a35fd8d67e3c190a6245d67fc5543e", "bytes": 2097152}, {"hash": "dbd60b76d87b4fd7050c8bea8bfa50097e4de5356621fce89db28170b26274b6", "bytes": 2097152}, {"hash": "c3eb9d84b1531307d11964c3b29608a45ee12120d96988385c342e1771e74d53", "bytes": 863628}], "sandbox-0.1.3.pck.k4": [{"hash": "edfffabb70aa211ef87e34c817c12cc709a2a3c7207248a9ebd754c17caa6ca6", "bytes": 2097152}, {"hash": "3e3be83347f10eb3c564683308fd1f5d042e9214f1e4d2bb9b6eb27536c3a08e", "bytes": 1048412}]}}
+{
+  "version": "0.1.8",
+  "base": "0.1.8",
+  "runtime": 2,
+  "exe": "Gioco.exe.gz.k4",
+  "pck": "sandbox-0.1.8.pck.k4",
+  "patches": [],
+  "launcher": {
+    "version": "1.1.0"
+  },
+  "notes": "Stazione 7 · Loop. Due giri della morte consecutivi da affrontare di corsa o in Spin Dash. La rincorsa determina se Sonic tiene il soffitto. Premi 7 per provarli. Include la visiera aggiornata.",
+  "chunks": {
+    "Gioco.exe.gz.k4": [
+      {
+        "hash": "342ecf9c48350ef41319500cafc90ade231941a69ee420997f34adc4f6213816",
+        "bytes": 2097152
+      },
+      {
+        "hash": "440570c02c0474e8f4170888d21c4d5c2a8a131f6208b328315651933c09d4eb",
+        "bytes": 2097152
+      },
+      {
+        "hash": "87f60dfbdd509cbcf187c4a7dccf65fbe8c8e4659c851005d55e798e3d393430",
+        "bytes": 2097152
+      },
+      {
+        "hash": "c77b8de33a5b0d26fff6d62df03f2a565fd9d02dbfb525dd7c80402de6bada93",
+        "bytes": 2097152
+      },
+      {
+        "hash": "df352603089a13b263046fc893038d62c28072a0d1b0d0cf7524da15ff69b409",
+        "bytes": 2097152
+      },
+      {
+        "hash": "cdbb372682b5f9cb7864289ddd238123a2c9a173b63ea5f043b64db4e9dfb9cb",
+        "bytes": 2097152
+      },
+      {
+        "hash": "351f9c0d61c3f5f1f3f180cbd585f6c8e34042a783520c92a8d7abc23043e6e6",
+        "bytes": 2097152
+      },
+      {
+        "hash": "e51654bf0a3007ca23eea1114fe3e94352e089115f6940e95c7033b36e33218d",
+        "bytes": 2097152
+      },
+      {
+        "hash": "89bfcc8ac7f883d9a537a41418483b9fa59b6a7abca6917027685d4def3acc85",
+        "bytes": 2097152
+      },
+      {
+        "hash": "7a1733023a5b65ac8d8b88bce32bb7ea1798d0c0bacfe50b41b289063860feb9",
+        "bytes": 2097152
+      },
+      {
+        "hash": "eccd5972fdb0d75d2e0479ac4ae71ce01efba48e2c6cee4fa33ac651b234ce30",
+        "bytes": 2097152
+      },
+      {
+        "hash": "8f93b184af041ccc4ce32b26a4a4ff24800227d739688eea24afd46b775e2d7e",
+        "bytes": 2097152
+      },
+      {
+        "hash": "e87a204df864a9d11a32d76ac913d0a189a35fd8d67e3c190a6245d67fc5543e",
+        "bytes": 2097152
+      },
+      {
+        "hash": "dbd60b76d87b4fd7050c8bea8bfa50097e4de5356621fce89db28170b26274b6",
+        "bytes": 2097152
+      },
+      {
+        "hash": "c3eb9d84b1531307d11964c3b29608a45ee12120d96988385c342e1771e74d53",
+        "bytes": 863628
+      }
+    ],
+    "sandbox-0.1.8.pck.k4": [
+      {
+        "hash": "b873234b2bbd8e0fabcec928350fcdb628878a7dcbc692984dff4cc80fe8b5a5",
+        "bytes": 2097152
+      },
+      {
+        "hash": "e70ed5febb6e3c59b0d1ad41a672e35967347fc8dc7c7865f8bc74f3d056d077",
+        "bytes": 2097152
+      },
+      {
+        "hash": "24cc4a1284220096a984b2ef4da6074551a2f06a105ed657d29dbbfc58940e2c",
+        "bytes": 901916
+      }
+    ]
+  }
+}
