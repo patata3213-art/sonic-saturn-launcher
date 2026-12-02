@@ -1,14 +1,14 @@
 {
-  "version": "0.1.8",
-  "base": "0.1.8",
+  "version": "0.1.9",
+  "base": "0.1.9",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.8.pck",
+  "pck": "sandbox-0.1.9.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Stazione 7 · Loop. Due giri della morte consecutivi da affrontare di corsa o in Spin Dash. La rincorsa determina se Sonic tiene il soffitto. Premi 7 per provarli. Include la visiera aggiornata.",
+  "notes": "Shift da fermo carica lo Spin Dash, al rilascio Sonic parte. In corsa Shift accartoccia Sonic. La palla guadagna slancio in discesa. Sterzo più progressivo ad alta velocità.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,9 +72,9 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.8.pck": [
+    "sandbox-0.1.9.pck": [
       {
-        "hash": "393d2419803106aef2476dbd1e5ff27aa7fea94e68271f85e68d0813dbec992b",
+        "hash": "f2f5560b287a6088485fc425ee92bead0cb54487d4048559b5518e6c42f706e1",
         "bytes": 2097152
       },
       {
@@ -82,8 +82,8 @@
         "bytes": 2097152
       },
       {
-        "hash": "2e6093d9a5bd9310f3ef4442f520811eb834a46d5a2259f5822138185c1ad45a",
-        "bytes": 901872
+        "hash": "f750574a0cc6ea24263838878ea7c8b728917ee047cf1212661358e7614afa9a",
+        "bytes": 903616
       }
     ]
   }
