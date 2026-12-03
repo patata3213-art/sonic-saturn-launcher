@@ -1,14 +1,14 @@
 {
-  "version": "0.1.10",
-  "base": "0.1.10",
+  "version": "0.1.11",
+  "base": "0.1.11",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.10.pck",
+  "pck": "sandbox-0.1.11.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Movimento ispirato a Sonic Adventure. Partenza più pronta, ingresso progressivo in curva e correzioni in salto più precise. In palla conservi lo slancio delle discese.",
+  "notes": "Tails giocabile nel sandbox. Premi T a terra per cambiare personaggio e 8 per la zona di volo. Salta, poi premi di nuovo Spazio e tienilo premuto per salire con le due code.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.10.pck": [
+    "sandbox-0.1.11.pck": [
       {
-        "hash": "05bf5719181cf78c39e833f0e0b11a906aae47afff906ca1df200ed55eca7cc9",
+        "hash": "29365e6eb32dbf44636cdf0a685c3295a30f5438fe5ff44bb02f70ed155c316c",
         "bytes": 2097152
       },
       {
-        "hash": "5e6adf41206f281cbeb1628cde40865533e810cb30d434b03561df731caae40a",
+        "hash": "295424b5450e4a89f450c830e2d5a2c5a16653f4f3afcb90d367530d666f35e0",
         "bytes": 2097152
       },
       {
-        "hash": "eb208a4574d0dae8c9442e94760185d686d3972286bd66a0eb3a59f4dd8a4968",
-        "bytes": 905328
+        "hash": "5942725b9ca4f47520861f3c031ee76b4b019eeab5b4d1709def0df339331cc4",
+        "bytes": 990896
       }
     ]
   }
