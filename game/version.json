@@ -1,14 +1,14 @@
 {
-  "version": "0.1.11",
-  "base": "0.1.11",
+  "version": "0.1.12",
+  "base": "0.1.12",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.11.pck.k4",
+  "pck": "sandbox-0.1.12.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Tails giocabile nel sandbox. Premi T a terra per cambiare personaggio e 8 per la zona di volo. Salta, poi premi di nuovo Spazio e tienilo premuto per salire con le due code.",
+  "notes": "Le due code di Tails seguono la corsa e si distendono in volo. Premi T a terra per cambiare personaggio e 8 per provarle nel sandbox.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.11.pck.k4": [
+    "sandbox-0.1.12.pck.k4": [
       {
-        "hash": "eb1f8528e33530038ef94dc29c34a6d6302950170a88092c83f3865d68f4f8ec",
+        "hash": "84a8653362541d22bccae994b7661b5951ef89a0a60e60e0cb43e31e2739a0c6",
         "bytes": 2097152
       },
       {
-        "hash": "0a738a0a4cdcc97e84b4cdfbba5dac4ca76d49ae64014b9ba054a8a515eb7766",
+        "hash": "4bdef49ed3b503c8fa5ec0c7f2e1deef9b2b57c6a5daa219decdeb4283c26d92",
         "bytes": 2097152
       },
       {
-        "hash": "828a50aab305b66b301e29bbc3ca8a89b651bc13925c2a1bc4f0a966e1bffa3a",
-        "bytes": 990940
+        "hash": "86ae1f2af1f992951d32e011fcd0c03f541955eef3cd2b1e1138212cd72b3ed0",
+        "bytes": 992700
       }
     ]
   }
