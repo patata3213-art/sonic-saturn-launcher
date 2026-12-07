@@ -1,14 +1,14 @@
 {
-  "version": "0.1.12",
-  "base": "0.1.12",
+  "version": "0.1.13",
+  "base": "0.1.13",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.12.pck",
+  "pck": "sandbox-0.1.13.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Le due code di Tails seguono la corsa e si distendono in volo. Premi T a terra per cambiare personaggio e 8 per provarle nel sandbox.",
+  "notes": "Co-op per due PC. Su entrambi premi F2. Sonic ospita la partita, Tails entra con l’IPv4 Hamachi di Sonic. Tenete premuto E insieme per il trasporto in volo.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.12.pck": [
+    "sandbox-0.1.13.pck": [
       {
-        "hash": "d9c35c06a20f1defa9c458c51dae29a598b73f64040a3a14e0af4372a3662db0",
+        "hash": "9a35243aeee57ddc292d4b58222cd44ba4892fec558b4741ef463a4b3f8be388",
         "bytes": 2097152
       },
       {
-        "hash": "e7406d64e6e5a5d42a762ab087e92507990d15bbcadbb27276f50904ad427c88",
+        "hash": "95290649c3519522e071570bc823a6398280da4c255773b3c149bf361dc3d044",
         "bytes": 2097152
       },
       {
-        "hash": "e2990c611c2fdcdc9cb402c4078de9e3d13d5714244bab008939e40c3187b6a1",
-        "bytes": 992656
+        "hash": "d0d9b4ab231280cbeb6fab74d7ac550a2930ae9f8061576c93f0ee443a51197f",
+        "bytes": 1030224
       }
     ]
   }
