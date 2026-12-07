@@ -1,14 +1,14 @@
 {
-  "version": "0.1.15",
-  "base": "0.1.15",
+  "version": "0.1.16",
+  "base": "0.1.16",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.15.pck",
+  "pck": "sandbox-0.1.16.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Presa in volo corretta. Sonic resta appeso sotto Tails, con spazio fra i due corpi anche in curva.",
+  "notes": "Presa in volo. Le mani di Sonic e Tails si distinguono anche quando la telecamera segue la coppia da dietro.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,9 +72,9 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.15.pck": [
+    "sandbox-0.1.16.pck": [
       {
-        "hash": "00fdca21074a2ec41dc657adc853531ff08a8b1f7e647a2ec3a5ab92535d4732",
+        "hash": "db99d552d09bdf13c842abd3d2d7fc49af0d5c77bb4e0fdb049743e4ea0a672c",
         "bytes": 2097152
       },
       {
@@ -82,8 +82,8 @@
         "bytes": 2097152
       },
       {
-        "hash": "68422f8649c476180943f3e96de5fbe1b639894daa689fb99f08216518e74e8b",
-        "bytes": 1049376
+        "hash": "4d943fec68e619b6b291f66a0e5eb08fefea98637f8226c46cf9ca6904e4fe8e",
+        "bytes": 1050000
       }
     ]
   }
