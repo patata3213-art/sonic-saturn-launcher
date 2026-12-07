@@ -1,14 +1,14 @@
 {
-  "version": "0.1.19",
-  "base": "0.1.19",
+  "version": "0.1.20",
+  "base": "0.1.20",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.19.pck",
+  "pck": "sandbox-0.1.20.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Zona 8: set di Tails completo. Badge Ritmo: tieni Q a terra. Occhialoni da meccanico: tieni F per vedere la corrente verso la piattaforma alta. Aggiornate entrambi per il co-op.",
+  "notes": "Zona 8: due gadget per Tails. Z usa il Blaster Volt, X posa la Bomba Pulse. Aggiornate entrambi per il co-op.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.19.pck": [
+    "sandbox-0.1.20.pck": [
       {
-        "hash": "84e8604797415821afb7d01ea139ee623fbe94eccb4e1b354bbc00c2ad6a67d3",
+        "hash": "dc142252887ae8de4e509529b7a18085d77836f9f716cbf894a87e910752642b",
         "bytes": 2097152
       },
       {
-        "hash": "5b80f5cadc8edecb1b0789064b4d3d30d327bf9b897e246a2a66ab2cd474096e",
+        "hash": "c737ba95b62ba3685c326c6c3a19b1c3cfe1623136c29c39dc47b5678a785e6c",
         "bytes": 2097152
       },
       {
-        "hash": "76f7d4323eb2729f60225afb3bc6d3dbb827cf98138f75e8ba09261180f04457",
-        "bytes": 1063056
+        "hash": "0e9780f03766597916aa33257a382f159e13497e661728c031386eeab9a470a2",
+        "bytes": 1070544
       }
     ]
   }
