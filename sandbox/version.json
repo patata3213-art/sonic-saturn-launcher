@@ -1,14 +1,14 @@
 {
-  "version": "0.1.17",
-  "base": "0.1.17",
+  "version": "0.1.18",
+  "base": "0.1.18",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.17.pck",
+  "pck": "sandbox-0.1.18.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Tails si avvolge nella stessa palla di Sonic, in giallo. In corsa le due code girano dietro di lui alla massima velocità.",
+  "notes": "Jet Anklet per Tails alla zona 8 Volo. Con una rincorsa, apri le code per uno slancio orizzontale iniziale. In co-op aggiornate entrambi.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.17.pck": [
+    "sandbox-0.1.18.pck": [
       {
-        "hash": "fb901b4086363a9883152e4efee3ec5a186cd28ff4a8c84421b87f41421402b9",
+        "hash": "abc29ab6b1a049e5b485e6a3d3da12e9d991a838ef04e33c846bd5aa268e4b5c",
         "bytes": 2097152
       },
       {
-        "hash": "3dd06c4882321a3a5a24ab599a52bb0fc6a85f5f4775dc51afd025edf7be4bbd",
+        "hash": "d7e998a02f1db77cfd709ef387b34b2fe2d268f82d04d769816b2e9575274090",
         "bytes": 2097152
       },
       {
-        "hash": "a3d1269025c02212df5cb651c96ae3559dc2c9af86fa14f1bcd24381f6491f1f",
-        "bytes": 1053568
+        "hash": "3a1f2090d35bc949afac6f5133d9c49a12074c79eecfe0ef29ff1d5540084d99",
+        "bytes": 1056608
       }
     ]
   }
