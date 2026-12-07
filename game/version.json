@@ -1,14 +1,14 @@
 {
-  "version": "0.1.23",
-  "base": "0.1.23",
+  "version": "0.1.24",
+  "base": "0.1.24",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.23.pck.k4",
+  "pck": "sandbox-0.1.24.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Blaster Volt di Tails: Boss Laser di Sonic 3 con conferma distinta sui Badnik.",
+  "notes": "Tre colpi Volt e tre granate Pulse. Ricariche indipendenti di 60 secondi.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.23.pck.k4": [
+    "sandbox-0.1.24.pck.k4": [
       {
-        "hash": "8fb4fbc4afca4f1ea6b4ee5bbc3444b9835236d4d02a87e387df14470d8feb3e",
+        "hash": "c0819b344388b5c4871acdb19e14af95fea78bca6659ab449aa8bbf0065448af",
         "bytes": 2097152
       },
       {
-        "hash": "f9abd0dfba872d23262870c8653903d670052901f8d4a2129009242bdbb5cd3b",
+        "hash": "4cc54548c043c09d5f6d58f6c57f10a3bf81064b1c9fd307c2b91a6f4876e573",
         "bytes": 2097152
       },
       {
-        "hash": "fb82d7448d01ae1ab0cf8d25c0d96e4d687aa2054069e1f05b3f1177fbee5f74",
-        "bytes": 1509260
+        "hash": "9c6ec120f942184756da9e86250d9320b9441f8419f04aee9013d118382fb2b1",
+        "bytes": 1511164
       }
     ]
   }
