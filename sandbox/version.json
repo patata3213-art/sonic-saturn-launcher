@@ -1,14 +1,14 @@
 {
-  "version": "0.1.16",
-  "base": "0.1.16",
+  "version": "0.1.17",
+  "base": "0.1.17",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.16.pck",
+  "pck": "sandbox-0.1.17.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Presa in volo. Le mani di Sonic e Tails si distinguono anche quando la telecamera segue la coppia da dietro.",
+  "notes": "Tails si avvolge nella stessa palla di Sonic, in giallo. In corsa le due code girano dietro di lui alla massima velocità.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.16.pck": [
+    "sandbox-0.1.17.pck": [
       {
-        "hash": "db99d552d09bdf13c842abd3d2d7fc49af0d5c77bb4e0fdb049743e4ea0a672c",
+        "hash": "fb901b4086363a9883152e4efee3ec5a186cd28ff4a8c84421b87f41421402b9",
         "bytes": 2097152
       },
       {
-        "hash": "22be5c8f1c07b0e4144a788fe8a8df9739b75ad7ee25c69c41f7a8866730ccf4",
+        "hash": "3dd06c4882321a3a5a24ab599a52bb0fc6a85f5f4775dc51afd025edf7be4bbd",
         "bytes": 2097152
       },
       {
-        "hash": "4d943fec68e619b6b291f66a0e5eb08fefea98637f8226c46cf9ca6904e4fe8e",
-        "bytes": 1050000
+        "hash": "a3d1269025c02212df5cb651c96ae3559dc2c9af86fa14f1bcd24381f6491f1f",
+        "bytes": 1053568
       }
     ]
   }
