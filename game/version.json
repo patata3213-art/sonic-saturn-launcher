@@ -1,14 +1,14 @@
 {
-  "version": "0.1.22",
-  "base": "0.1.22",
+  "version": "0.1.23",
+  "base": "0.1.23",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.22.pck.k4",
+  "pck": "sandbox-0.1.23.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Tails: nuovo timbro Volt, conferma sonora sul Badnik, lampi pixel e scia della Bomba Pulse.",
+  "notes": "Blaster Volt di Tails: Boss Laser di Sonic 3 con conferma distinta sui Badnik.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.22.pck.k4": [
+    "sandbox-0.1.23.pck.k4": [
       {
-        "hash": "de43dec37a1ac7052e8f836d15111465b74df4c2c8ed641a22b6dae7adbb3a1b",
+        "hash": "8fb4fbc4afca4f1ea6b4ee5bbc3444b9835236d4d02a87e387df14470d8feb3e",
         "bytes": 2097152
       },
       {
-        "hash": "89a4a74998430cada9fb3f6fc32997e122591daa6234da9f1abe145f09e6a905",
+        "hash": "f9abd0dfba872d23262870c8653903d670052901f8d4a2129009242bdbb5cd3b",
         "bytes": 2097152
       },
       {
-        "hash": "1aa68331a793f112f4c588e1c48cb0323d0af92b7329fa6ff6d36fb0188e21b1",
-        "bytes": 1489868
+        "hash": "fb82d7448d01ae1ab0cf8d25c0d96e4d687aa2054069e1f05b3f1177fbee5f74",
+        "bytes": 1509260
       }
     ]
   }
