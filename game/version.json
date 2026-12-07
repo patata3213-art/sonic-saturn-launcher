@@ -1,14 +1,14 @@
 {
-  "version": "0.1.13",
-  "base": "0.1.13",
+  "version": "0.1.14",
+  "base": "0.1.14",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.13.pck.k4",
+  "pck": "sandbox-0.1.14.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Co-op per due PC. Su entrambi premi F2. Sonic ospita la partita, Tails entra con l’IPv4 Hamachi di Sonic. Tenete premuto E insieme per il trasporto in volo.",
+  "notes": "Animazioni co-op. Sonic si protende per la presa e segue le virate di Tails. Guarda come reagiscono entrambi al decollo e al distacco.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.13.pck.k4": [
+    "sandbox-0.1.14.pck.k4": [
       {
-        "hash": "3976aac112a6eab847a716f56fdc3e8602182092669d0951f82ad6b9eeffde2f",
+        "hash": "d18a59eeb2b3a6307ad98df51a6c7bb0730d2964f71c41a9b683909af14fee07",
         "bytes": 2097152
       },
       {
-        "hash": "3245c40424b39a312c440c8ffd1d52ac8563a517c62cef7e840454c0383d0164",
+        "hash": "4c770d895ebc3ca18147e0b23c09795c11492d3db8d51bfd4003743d9a45abc3",
         "bytes": 2097152
       },
       {
-        "hash": "d93f318c3b26633cc9f9bca7685c3c2222c48d105e4839de6f39b08983bff8ee",
-        "bytes": 1030268
+        "hash": "206b4d698ca3edd2e450412f9c794147a09323a752d44b7cbd55733892e0f4b8",
+        "bytes": 1041836
       }
     ]
   }
