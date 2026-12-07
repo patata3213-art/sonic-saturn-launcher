@@ -1,14 +1,14 @@
 {
-  "version": "0.1.20",
-  "base": "0.1.20",
+  "version": "0.1.21",
+  "base": "0.1.21",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.20.pck",
+  "pck": "sandbox-0.1.21.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Zona 8: due gadget per Tails. Z usa il Blaster Volt, X posa la Bomba Pulse. Aggiornate entrambi per il co-op.",
+  "notes": "Tails spara dalla pistola con Z e lancia la Bomba Pulse con X. Suoni Sonic 3 per sparo, lancio e scoppio.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.20.pck": [
+    "sandbox-0.1.21.pck": [
       {
-        "hash": "dc142252887ae8de4e509529b7a18085d77836f9f716cbf894a87e910752642b",
+        "hash": "61c7f3ea35cf4a580f43850056a857c6b51c7d4c3204bc3d24dd82c1e8cd212b",
         "bytes": 2097152
       },
       {
-        "hash": "c737ba95b62ba3685c326c6c3a19b1c3cfe1623136c29c39dc47b5678a785e6c",
+        "hash": "f6467cfb44e9e32e0605e7acca9ac43d106048acd2170c7be7bf1e3da05fdeca",
         "bytes": 2097152
       },
       {
-        "hash": "0e9780f03766597916aa33257a382f159e13497e661728c031386eeab9a470a2",
-        "bytes": 1070544
+        "hash": "66bd6b3f8dff5b6ba23a18e8d13467b351c5d2f91285e2002184409f3dac3827",
+        "bytes": 1465632
       }
     ]
   }
