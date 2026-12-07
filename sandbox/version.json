@@ -1,14 +1,14 @@
 {
-  "version": "0.1.21",
-  "base": "0.1.21",
+  "version": "0.1.22",
+  "base": "0.1.22",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.21.pck",
+  "pck": "sandbox-0.1.22.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Tails spara dalla pistola con Z e lancia la Bomba Pulse con X. Suoni Sonic 3 per sparo, lancio e scoppio.",
+  "notes": "Tails: nuovo timbro Volt, conferma sonora sul Badnik, lampi pixel e scia della Bomba Pulse.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.21.pck": [
+    "sandbox-0.1.22.pck": [
       {
-        "hash": "61c7f3ea35cf4a580f43850056a857c6b51c7d4c3204bc3d24dd82c1e8cd212b",
+        "hash": "64e5376b1220fcf4a469a416827964b6cdc85f0f9d36e0a593108cbed39af841",
         "bytes": 2097152
       },
       {
-        "hash": "f6467cfb44e9e32e0605e7acca9ac43d106048acd2170c7be7bf1e3da05fdeca",
+        "hash": "5f53fbb43d1079b09b152cdfcc4bb2964a9ff0692e454b7594427c150d8ccc12",
         "bytes": 2097152
       },
       {
-        "hash": "66bd6b3f8dff5b6ba23a18e8d13467b351c5d2f91285e2002184409f3dac3827",
-        "bytes": 1465632
+        "hash": "e122a6e664b2559831cfd2bc5b163ad8085907d271fe08569e52b623e1555086",
+        "bytes": 1489824
       }
     ]
   }
