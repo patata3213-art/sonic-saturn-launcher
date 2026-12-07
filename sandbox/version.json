@@ -1,14 +1,14 @@
 {
-  "version": "0.1.14",
-  "base": "0.1.14",
+  "version": "0.1.15",
+  "base": "0.1.15",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.14.pck",
+  "pck": "sandbox-0.1.15.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Animazioni co-op. Sonic si protende per la presa e segue le virate di Tails. Guarda come reagiscono entrambi al decollo e al distacco.",
+  "notes": "Presa in volo corretta. Sonic resta appeso sotto Tails, con spazio fra i due corpi anche in curva.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,9 +72,9 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.14.pck": [
+    "sandbox-0.1.15.pck": [
       {
-        "hash": "48e398a38ac0599385cbaf7c2f79475f343341cff829b1fde4c7ea5f7ea952fb",
+        "hash": "00fdca21074a2ec41dc657adc853531ff08a8b1f7e647a2ec3a5ab92535d4732",
         "bytes": 2097152
       },
       {
@@ -82,8 +82,8 @@
         "bytes": 2097152
       },
       {
-        "hash": "aa9d74ade2a94e70abe1f894406169255720696956c939ae06d65ad35306db57",
-        "bytes": 1041792
+        "hash": "68422f8649c476180943f3e96de5fbe1b639894daa689fb99f08216518e74e8b",
+        "bytes": 1049376
       }
     ]
   }
