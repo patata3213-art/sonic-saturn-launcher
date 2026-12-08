@@ -1,14 +1,14 @@
 {
-  "version": "0.1.25",
-  "base": "0.1.25",
+  "version": "0.1.26",
+  "base": "0.1.26",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.25.pck",
+  "pck": "sandbox-0.1.26.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Tails accompagna lo sparo con il rinculo e il lancio con spalla e busto.",
+  "notes": "Prima prova di Jade Gully Act 1. Premi 9 per raggiungere la gola.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.25.pck": [
+    "sandbox-0.1.26.pck": [
       {
-        "hash": "9581536a9daf03bdc4d59476207d29e6ce65c65119def324456e2a9a953a7fcd",
+        "hash": "66fb2c1752369274b94887b5255e2cf1b6055c70bd92d65198c7b23fdb37fa61",
         "bytes": 2097152
       },
       {
-        "hash": "0738e008fdee460156417f98d3a9b2680eefc70f2f0bd6aa634e3871a894ccaf",
+        "hash": "7eaa5691aa4edd6417ffba73b80938f74c7bd78d83642698d89fb5038e4be5ee",
         "bytes": 2097152
       },
       {
-        "hash": "f0878983e5c2581a9547b331282609f263145cc9e6cf2f876de0b4ff8be483b2",
-        "bytes": 1512352
+        "hash": "dce750d8d275400f9b55d09662a22c48596338faecd195fd7390fcc073d61bdd",
+        "bytes": 1518832
       }
     ]
   }
