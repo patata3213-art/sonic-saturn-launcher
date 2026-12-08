@@ -1,14 +1,14 @@
 {
-  "version": "0.1.24",
-  "base": "0.1.24",
+  "version": "0.1.25",
+  "base": "0.1.25",
   "runtime": 2,
   "exe": "Gioco.exe.gz",
-  "pck": "sandbox-0.1.24.pck",
+  "pck": "sandbox-0.1.25.pck",
   "patches": [],
   "launcher": {
     "version": "1.2.0"
   },
-  "notes": "Tre colpi Volt e tre granate Pulse. Ricariche indipendenti di 60 secondi.",
+  "notes": "Tails accompagna lo sparo con il rinculo e il lancio con spalla e busto.",
   "chunks": {
     "Gioco.exe.gz": [
       {
@@ -72,9 +72,9 @@
         "bytes": 863578
       }
     ],
-    "sandbox-0.1.24.pck": [
+    "sandbox-0.1.25.pck": [
       {
-        "hash": "ce9a3076999fd739062fa33d2d9df52208aee03b940e3bde5e8aee13a1cdf412",
+        "hash": "9581536a9daf03bdc4d59476207d29e6ce65c65119def324456e2a9a953a7fcd",
         "bytes": 2097152
       },
       {
@@ -82,8 +82,8 @@
         "bytes": 2097152
       },
       {
-        "hash": "e88c8394a315e08cff3f9f649e2c2c8359882f11b2e67cdd69347e42c1f9b336",
-        "bytes": 1511120
+        "hash": "f0878983e5c2581a9547b331282609f263145cc9e6cf2f876de0b4ff8be483b2",
+        "bytes": 1512352
       }
     ]
   }
