@@ -1,14 +1,14 @@
 {
-  "version": "0.1.30",
-  "base": "0.1.30",
+  "version": "0.1.31",
+  "base": "0.1.31",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.30.pck.k4",
+  "pck": "sandbox-0.1.31.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "La baia del faro con il mare di Resort Island e il cielo di Sonic World.",
+  "notes": "Nuove rive, gabbiani sul guado, vele nella baia e segnali al faro.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.30.pck.k4": [
+    "sandbox-0.1.31.pck.k4": [
       {
-        "hash": "8125b399a764276f0d772aa68ce4dfbbb7ac27245ede2c9369b7ce55dfc170b5",
+        "hash": "893802b08a86f73e42c3fb5d31ea33741e38d9c5fdf95032809d8a9ec1a9dfdb",
         "bytes": 2097152
       },
       {
-        "hash": "cec7fee5f74759b7a442b392ff728679408877dbc795779bd67bbedb7c597510",
+        "hash": "9866c75c8359cc786cdd9397f933e64d5b517f6811cdf534d67e87a7d5e51ca2",
         "bytes": 2097152
       },
       {
-        "hash": "b22ecffb051dddf73af96bbc2b5b83dd888ec75ffe444fce54728890d91b3023",
-        "bytes": 1787084
+        "hash": "6dc14d429fae2d301815112b94d764ed3b65d2d6987536369f60cb5e8b551110",
+        "bytes": 1992844
       }
     ]
   }
