@@ -1,14 +1,14 @@
 {
-  "version": "0.1.26",
-  "base": "0.1.26",
+  "version": "0.1.27",
+  "base": "0.1.27",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.26.pck.k4",
+  "pck": "sandbox-0.1.27.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Prima prova di Jade Gully Act 1. Premi 9 per raggiungere la gola.",
+  "notes": "Jade Gully Act 1 con texture di Sonic Jam e HUD ispirato ad Adventure. Premi 9 per giocare.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.26.pck.k4": [
+    "sandbox-0.1.27.pck.k4": [
       {
-        "hash": "3881438918306213eb82a5f8d426a8b9fb6668a276b21b36975bf353b38c0d44",
+        "hash": "1a093e7315daad15130b4b4a65084ae8eb7e30e59b314d61e06b2d340e941a5d",
         "bytes": 2097152
       },
       {
-        "hash": "99c1a3ab043388956b6fe3a85f613c8f223a90829704d9ce1f20d137ff772649",
+        "hash": "2cea9dfcd5d13facc016c3e40a03768ca5238d028820356947153f68daebd7f5",
         "bytes": 2097152
       },
       {
-        "hash": "e42481c9dffdee60ca562365fbbe3d0036b827a70b49fa32318393f3e274a083",
-        "bytes": 1518876
+        "hash": "edd51b1fb68ed9383b25c46d177d7772798b3293070bd79f46084a5b2066a302",
+        "bytes": 1534236
       }
     ]
   }
