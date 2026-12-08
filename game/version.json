@@ -1,14 +1,14 @@
 {
-  "version": "0.1.28",
-  "base": "0.1.28",
+  "version": "0.1.29",
+  "base": "0.1.29",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.28.pck.k4",
+  "pck": "sandbox-0.1.29.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Jade Gully: acquedotto, via del mulino e frutteto con checkpoint.",
+  "notes": "Jade Gully: salita al faro, gradoni interni e discesa verso il frutteto.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.28.pck.k4": [
+    "sandbox-0.1.29.pck.k4": [
       {
-        "hash": "bf30d4c249a6969a636c56cc67eb547f0cc918dd25c8a8af9c70c2ffe904d9f5",
+        "hash": "af0cc121d941ac9950162765108ce5bd988bdd9fb388d3e7c6f11dec48d5899f",
         "bytes": 2097152
       },
       {
-        "hash": "91b6e41b4b6ba962060de3d7be4982042bfc78002b556e94fc7f331d182296f3",
+        "hash": "7d7bf1ceafe33278284e34a84f026547ac628032cb8e80d06254847b7d6540bf",
         "bytes": 2097152
       },
       {
-        "hash": "5136d6b7d6f4e585120164f15529430befd664320325b730849e3dc40c23ca8a",
-        "bytes": 1538812
+        "hash": "d61d8868dc8a8b2539c7e45cce99bdfc2311ebec5e0aad3b60844ceebe6a71c1",
+        "bytes": 1540556
       }
     ]
   }
