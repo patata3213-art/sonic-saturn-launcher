@@ -1,14 +1,14 @@
 {
-  "version": "0.1.29",
-  "base": "0.1.29",
+  "version": "0.1.30",
+  "base": "0.1.30",
   "runtime": 2,
   "exe": "Gioco.exe.gz.k4",
-  "pck": "sandbox-0.1.29.pck.k4",
+  "pck": "sandbox-0.1.30.pck.k4",
   "patches": [],
   "launcher": {
     "version": "1.1.0"
   },
-  "notes": "Jade Gully: salita al faro, gradoni interni e discesa verso il frutteto.",
+  "notes": "La baia del faro con il mare di Resort Island e il cielo di Sonic World.",
   "chunks": {
     "Gioco.exe.gz.k4": [
       {
@@ -72,18 +72,18 @@
         "bytes": 863628
       }
     ],
-    "sandbox-0.1.29.pck.k4": [
+    "sandbox-0.1.30.pck.k4": [
       {
-        "hash": "af0cc121d941ac9950162765108ce5bd988bdd9fb388d3e7c6f11dec48d5899f",
+        "hash": "8125b399a764276f0d772aa68ce4dfbbb7ac27245ede2c9369b7ce55dfc170b5",
         "bytes": 2097152
       },
       {
-        "hash": "7d7bf1ceafe33278284e34a84f026547ac628032cb8e80d06254847b7d6540bf",
+        "hash": "cec7fee5f74759b7a442b392ff728679408877dbc795779bd67bbedb7c597510",
         "bytes": 2097152
       },
       {
-        "hash": "d61d8868dc8a8b2539c7e45cce99bdfc2311ebec5e0aad3b60844ceebe6a71c1",
-        "bytes": 1540556
+        "hash": "b22ecffb051dddf73af96bbc2b5b83dd888ec75ffe444fce54728890d91b3023",
+        "bytes": 1787084
       }
     ]
   }
